@@ -26,12 +26,11 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#633B29]/10 transition-all duration-200">
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
           {/* Logo on the left */}
           <div className="flex-shrink-0">
-            <BrandLogo size="sm" className="sm:hidden" />
-            <BrandLogo size="md" className="hidden sm:inline-flex" />
+            <BrandLogo />
           </div>
 
           {/* Center Navigation Links (Desktop) */}
