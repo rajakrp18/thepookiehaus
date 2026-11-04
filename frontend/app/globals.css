@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-pookie-yellow: #F2D46F;
+  --color-pookie-cream: #FFF8E9;
+  --color-pookie-cream-light: #FFFDF9;
+  --color-pookie-brown: #633B29;
+  --color-pookie-dark: #402317;
+  --color-pookie-peach: #DDA18A;
+}
+
+:root {
+  --background: #FFFDF9;
+  --foreground: #633B29;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbars matching the bakery cream palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8E9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DDA18A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #633B29;
+}
+
+/* Utility to hide horizontal scrollbars on mobile categories */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
