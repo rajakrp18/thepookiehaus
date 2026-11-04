@@ -30,7 +30,10 @@ yarn-debug.log*
 yarn-error.log*
 *.log
 
-# OS
+# OS & Secrets
 .DS_Store
 Thumbs.db
+*recovery-codes*
+*.pem
+*.key
 
