@@ -122,7 +122,7 @@ export const PRODUCTS: Product[] = [
     description: "Velvety crimson cookie dough paired with a creamy cheesecake center.",
     detailedDescription: "A beautiful balance of rich buttermilk cocoa cookie crumb and luscious tangy cream cheese lava inside. Warm it slightly for 10 seconds for pure heaven.",
     images: [
-      "https://images.unsplash.com/photo-1618923834413-2770b86b2457?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=800&q=80",
     ],
     isBestseller: false,
     isEggless: true,
@@ -145,7 +145,7 @@ export const PRODUCTS: Product[] = [
     description: "Rolled oats, toasted California almonds and plump golden raisins with a hint of cinnamon.",
     detailedDescription: "Chewy, nutty and wholesome. Perfect for an afternoon tea or coffee break without heavy sweetness.",
     images: [
-      "https://images.unsplash.com/photo-1557082673-e9624ac7f7b4?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1597528662465-55ece5734101?auto=format&fit=crop&w=800&q=80",
     ],
     isBestseller: false,
     isEggless: true,
