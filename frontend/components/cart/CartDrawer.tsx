@@ -52,11 +52,9 @@ export const CartDrawer: React.FC = () => {
     )
     .join("%0A");
 
-  const whatsappMessage = `*NEW ORDER - THE POOKIE HAUS*%0A%0A*Items:*%0A${orderItemsSummary}%0A%0A*Fulfillment:* ${deliveryType === "delivery" ? "Delivery in Newtown" : "Store Pickup"
-    }%0A*Subtotal:* ${formatPrice(subtotal)}%0A*Delivery:* ${deliveryFee === 0 ? "FREE" : formatPrice(deliveryFee)
-    }%0A${discount > 0 ? `*Discount:* -${formatPrice(discount)}%0A` : ""}*Total:* ${formatPrice(
-      total
-    )}%0A%0APlease confirm my order!`;
+  const whatsappMessage = `*NEW ORDER - THE POOKIE HAUS*%0A%0A*Items:*%0A${orderItemsSummary}%0A%0A*Fulfillment:* Store Pickup (Shop 148, NKDA Market, Newtown)%0A*Subtotal:* ${formatPrice(subtotal)}%0A*Pickup:* FREE%0A${discount > 0 ? `*Discount:* -${formatPrice(discount)}%0A` : ""}*Total:* ${formatPrice(
+    total
+  )}%0A%0APlease confirm my order!`;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end animate-fadeIn">
@@ -91,42 +89,34 @@ export const CartDrawer: React.FC = () => {
           </button>
         </div>
 
-        {/* Fulfillment Switch: Delivery vs Pickup */}
+        {/* Fulfillment Switch: Store Pickup Only (Delivery Disabled for now) */}
         <div className="p-4 bg-[#FFF8E9]/50 border-b border-[#633B29]/10">
           <div className="grid grid-cols-2 gap-2 p-1 bg-white rounded-2xl border border-[#633B29]/15">
-            <button
-              type="button"
-              onClick={() => setDeliveryType("delivery")}
-              className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all ${deliveryType === "delivery"
-                ? "bg-[#633B29] text-[#FFF8E9] shadow-xs"
-                : "text-[#633B29]/70 hover:text-[#633B29]"
-                }`}
+            {/* Delivery - Disabled */}
+            <div
+              className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold opacity-45 cursor-not-allowed text-[#633B29]/60 bg-gray-50/60"
+              title="Home delivery coming soon"
             >
               <Bike className="w-3.5 h-3.5" />
               <span>Delivery</span>
-            </button>
+              <span className="text-[9px] bg-[#F2D46F]/70 text-[#633B29] px-1.5 py-0.5 rounded font-semibold ml-0.5">Soon</span>
+            </div>
+
+            {/* Store Pickup - Active */}
             <button
               type="button"
               onClick={() => setDeliveryType("pickup")}
-              className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all ${deliveryType === "pickup"
-                ? "bg-[#633B29] text-[#FFF8E9] shadow-xs"
-                : "text-[#633B29]/70 hover:text-[#633B29]"
-                }`}
+              className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all bg-[#633B29] text-[#FFF8E9] shadow-xs cursor-pointer"
             >
               <Store className="w-3.5 h-3.5" />
-              <span>Pickup</span>
+              <span>Store Pickup</span>
             </button>
           </div>
-          {deliveryType === "delivery" && subtotal > 0 && subtotal < 399 && (
-            <p className="text-[11px] text-[#633B29]/70 text-center mt-2 font-medium">
-              Add {formatPrice(399 - subtotal)} more for <strong>FREE Delivery in Newtown</strong>!
-            </p>
-          )}
-          {deliveryType === "delivery" && subtotal >= 399 && (
-            <p className="text-[11px] text-emerald-700 font-bold text-center mt-2">
-              🎉 Congratulations! You have unlocked FREE Delivery in Newtown!
-            </p>
-          )}
+
+          <p className="text-[11px] text-[#633B29]/80 text-center mt-2 font-medium flex items-center justify-center gap-1.5">
+            <Store className="w-3.5 h-3.5 text-[#633B29] shrink-0" />
+            <span>Self-pickup at <strong>Shop 148, NKDA Market, Newtown</strong></span>
+          </p>
         </div>
 
         {/* Cart Item List */}
@@ -269,14 +259,8 @@ export const CartDrawer: React.FC = () => {
                 <span className="font-bold text-[#633B29]">{formatPrice(subtotal)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Delivery Charge</span>
-                <span className="font-bold text-[#633B29]">
-                  {deliveryFee === 0 ? (
-                    <span className="text-emerald-700">FREE</span>
-                  ) : (
-                    formatPrice(deliveryFee)
-                  )}
-                </span>
+                <span>Store Pickup (Shop 148)</span>
+                <span className="font-bold text-emerald-700">FREE</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-700 font-bold">

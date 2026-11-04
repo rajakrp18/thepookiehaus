@@ -49,7 +49,7 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       items: [],
       isCartOpen: false,
-      deliveryType: "delivery",
+      deliveryType: "pickup", // Default to pickup only for now
       appliedCoupon: null,
       couponError: null,
 
@@ -163,10 +163,8 @@ export const useCartStore = create<CartState>()(
       getDeliveryFee: () => {
         const { deliveryType } = get();
         if (deliveryType === "pickup") return 0;
-        const subtotal = get().getSubtotal();
-        if (subtotal === 0) return 0;
-        // Free delivery in Newtown above ₹399
-        return subtotal >= 399 ? 0 : 40;
+        // Delivery disabled for now - only store pickup
+        return 0;
       },
 
       getDiscount: () => {

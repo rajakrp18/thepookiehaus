@@ -351,10 +351,8 @@ export default function CheckoutPage() {
                   <span className="font-bold text-[#633B29]">{formatPrice(subtotal)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Delivery ({deliveryType === "delivery" ? "Newtown" : "Pickup"})</span>
-                  <span className="font-bold text-[#633B29]">
-                    {deliveryFee === 0 ? <span className="text-emerald-700">FREE</span> : formatPrice(deliveryFee)}
-                  </span>
+                  <span>Store Pickup (Shop 148, NKDA Market)</span>
+                  <span className="font-bold text-emerald-700">FREE</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between text-emerald-700 font-bold">
