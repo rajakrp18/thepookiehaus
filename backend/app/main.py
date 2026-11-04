@@ -9,7 +9,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Enable CORS for Next.js frontend
+# Enable CORS for Next.js frontend (local + Vercel deployments)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -17,7 +17,9 @@ app.add_middleware(
         "http://localhost:3001",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:3001",
+        "https://thepookiehaus.vercel.app",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
