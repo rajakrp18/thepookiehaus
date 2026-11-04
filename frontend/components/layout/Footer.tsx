@@ -8,11 +8,11 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#402317] text-[#FFF8E9] pt-16 pb-10 border-t-4 border-[#F2D46F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FFF8E9]/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#FFF8E9]/15">
           {/* Brand Info */}
-          <div className="space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <BrandLogo variant="light" />
-            <p className="text-sm text-[#FFF8E9]/80 leading-relaxed pt-2">
+            <p className="text-sm text-[#FFF8E9]/80 leading-relaxed pt-2 max-w-sm">
               Boutique home bakery in Newtown, Kolkata. Specializing in warm NY-style gooey cookies, fudgy Belgian brownies, and artisan Tres Leches bowls.
             </p>
             <div className="flex items-center gap-2 pt-1 text-xs text-[#F2D46F] font-semibold">
@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Quick Categories */}
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-serif text-lg font-bold text-[#F2D46F] mb-4">
               Explore Desserts
             </h4>
@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Newtown Location & Hours */}
-          <div>
+          <div className="lg:col-span-3">
             <h4 className="font-serif text-lg font-bold text-[#F2D46F] mb-4">
               Visit & Delivery
             </h4>
@@ -79,7 +79,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Connect & Order Direct */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-serif text-lg font-bold text-[#F2D46F] mb-4">
               Connect With Us
             </h4>

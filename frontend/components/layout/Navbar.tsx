@@ -26,11 +26,12 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#633B29]/10 transition-all duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo on the left */}
           <div className="flex-shrink-0">
-            <BrandLogo />
+            <BrandLogo size="sm" className="sm:hidden" />
+            <BrandLogo size="md" className="hidden sm:inline-flex" />
           </div>
 
           {/* Center Navigation Links (Desktop) */}
@@ -53,7 +54,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Right Action Icons: WhatsApp & Cart */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Direct WhatsApp Quick Order */}
             <a
               href="https://wa.me/918777413037?text=Hi%20The%20Pookie%20Haus!%20I'd%20like%20to%20order%20some%20fresh%20desserts%20in%20Newtown."
@@ -70,12 +71,12 @@ export const Navbar: React.FC = () => {
             <button
               onClick={openCart}
               type="button"
-              className="relative p-2.5 sm:px-4 sm:py-2.5 rounded-full bg-[#633B29] text-[#FFF8E9] hover:bg-[#402317] transition-all duration-200 flex items-center gap-2 shadow-sm group cursor-pointer"
+              className="relative p-2 sm:px-4 sm:py-2.5 rounded-full bg-[#633B29] text-[#FFF8E9] hover:bg-[#402317] transition-all duration-200 flex items-center gap-1.5 sm:gap-2 shadow-sm group cursor-pointer"
               aria-label="Open Shopping Cart"
             >
-              <ShoppingBag className="w-5 h-5 transition-transform group-hover:scale-110" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110" />
               <span className="hidden sm:inline text-xs font-bold tracking-wide">Cart</span>
-              <span className="w-5 h-5 rounded-full bg-[#F2D46F] text-[#633B29] text-xs font-black flex items-center justify-center transition-transform group-hover:scale-110">
+              <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#F2D46F] text-[#633B29] text-[10px] sm:text-xs font-black flex items-center justify-center transition-transform group-hover:scale-110">
                 {mounted ? totalItems : 0}
               </span>
             </button>
@@ -84,10 +85,10 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className="md:hidden p-2.5 rounded-full bg-[#FFF8E9] text-[#633B29] hover:bg-[#F2D46F]/50 border border-[#633B29]/15 transition-colors"
+              className="md:hidden p-2 rounded-full bg-[#FFF8E9] text-[#633B29] hover:bg-[#F2D46F]/50 border border-[#633B29]/15 transition-colors"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
